@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="교무수첩">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>교무수첩</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Dodum&family=Jua&family=Nanum+Gothic:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Dodum&family=Jua&family=Nanum+Gothic:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;700&family=Do+Hyeon&family=Hi+Melody&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 :root{--c:#4f7d5c;--soft:#e8f0e7;--bg:#faf7f0;--card:#fffdf9;--ink:#3d382f;--sub:#8a8274;--line:#ece5d6;--warn:#c0533f}
 *{box-sizing:border-box}
@@ -80,7 +83,8 @@ label.chk{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:14p
 .tag[data-cat="행사"]{background:#f8e6ee;color:#a03f66}
 .item.now{border:2px solid var(--c);background:var(--soft);border-radius:14px;padding:9px 10px}
 .nowmark{font-size:11px;background:var(--c);color:#fff;border-radius:6px;padding:0 6px;margin-left:6px}
-body.big .wrap,body.big #modal .card{zoom:1.14}
+.wrap,#modal .card{zoom:calc(var(--fz,1)*var(--bz,1))}
+body.big{--bz:1.14}
 #tabbar{display:none}
 @media(max-width:760px){
   nav{display:none}
@@ -104,11 +108,16 @@ body.big .wrap,body.big #modal .card{zoom:1.14}
   body[data-tab=home] .cols>div:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 }
 /* 꾸미기 */
-body{--font:'Gowun Dodum','Noto Sans KR','Apple SD Gothic Neo',sans-serif;--head:'Jua','Gowun Dodum',sans-serif}
-body[data-font=clean]{--font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;--head:var(--font)}
-body[data-font=nanum]{--font:'Nanum Gothic','Apple SD Gothic Neo',sans-serif;--head:var(--font)}
-body[data-font=hand]{--font:'Gaegu','Gowun Dodum',cursive;--head:var(--font);font-size:17px}
-body[data-font=serif]{--font:'Gowun Batang','Nanum Myeongjo',serif;--head:var(--font)}
+body,[data-font=cute]{--font:'Gowun Dodum','Noto Sans KR','Apple SD Gothic Neo',sans-serif;--head:'Jua','Gowun Dodum',sans-serif;--fz:1}
+[data-font=clean]{--font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;--head:var(--font);--fz:1}
+[data-font=nanum]{--font:'Nanum Gothic','Noto Sans KR',sans-serif;--head:var(--font);--fz:1}
+[data-font=plex]{--font:'IBM Plex Sans KR','Noto Sans KR',sans-serif;--head:var(--font);--fz:1}
+[data-font=serif]{--font:'Gowun Batang','Noto Sans KR',serif;--head:var(--font);--fz:1}
+[data-font=myeongjo]{--font:'Nanum Myeongjo','Noto Sans KR',serif;--head:var(--font);--fz:1}
+[data-font=dohyeon]{--font:'Do Hyeon','Noto Sans KR',sans-serif;--head:var(--font);--fz:1}
+[data-font=hand]{--font:'Gaegu','Gowun Dodum',sans-serif;--head:var(--font);--fz:1.1}
+[data-font=melody]{--font:'Hi Melody','Gowun Dodum',sans-serif;--head:var(--font);--fz:1.12}
+[data-font=pen]{--font:'Nanum Pen Script','Gowun Dodum',sans-serif;--head:var(--font);--fz:1.2}
 body,button,input,select,textarea{font-family:var(--font)}
 h1,h2,nav button,.period b,.item>b{font-family:var(--head);font-weight:400}
 body:not([data-font=cute]) h1,body:not([data-font=cute]) h2{font-weight:700}
@@ -136,6 +145,15 @@ button[data-tab=info]:before{content:'📮'}
   nav button.on{border-color:var(--c);background:var(--soft);box-shadow:0 3px 0 var(--c)}
 }
 .hint{font-size:12px;color:var(--c);min-height:18px}
+/* 카드는 테두리·그림자 없이 */
+.card{border:0;box-shadow:none}
+#fontPreview{font-family:var(--font);font-size:calc(16px*var(--fz));background:var(--soft);border-radius:12px;padding:8px 12px;margin-top:6px}
+#fontPreview b{font-family:var(--head);display:block}
+/* 긴급 */
+.card.urgentcard{background:#fff0ed;border:2px solid var(--warn)}
+.item.task [data-act=urgent]{width:30px;min-height:30px;border:0;background:none;color:var(--sub);font-weight:700}
+.item.task [data-act=urgent].on{color:var(--warn);background:#fbe0dc}
+.item.task.urgent .grow{color:var(--warn);font-weight:700}
 </style>
 </head>
 <body>
@@ -261,7 +279,7 @@ function form(title,fields,onSubmit,extra,intro){
 
 /* 추가·수정 공용 */
 var EDIT={
-  Tasks:['할 일',function(r){return [['content','내용','text',r.content],['tag','분류','select',r.tag||'업무',TASK_TAGS.concat(r.tag==='월간'?['월간']:[])],['date',r.tag==='월간'?'월 (yyyy-MM)':'날짜',r.tag==='월간'?'text':'date',r.date||D.today]];},'content'],
+  Tasks:['할 일',function(r){return [['content','내용','text',r.content],['urgent','🚨 긴급','checkbox',r.urgent],['tag','분류','select',r.tag||'업무',TASK_TAGS.concat(r.tag==='월간'?['월간']:[])],['date',r.tag==='월간'?'월 (yyyy-MM)':'날짜',r.tag==='월간'?'text':'date',r.date||D.today]];},'content'],
   StudentsLog:['학생 기록',function(r){return [['date','날짜','date',r.date],['studentCode','반-번호/초성','text',r.studentCode],['type','구분','select',r.type,['관찰','상담-학생','상담-학부모']],['tags','태그','text',r.tags],['content','한 줄 메모','textarea',r.content],['followUp','후속 확인 필요','checkbox',r.followUp],['done','후속 확인 완료','checkbox',r.done]];},'studentCode'],
   Memos:['메모',function(r){return [['category','종류','select',r.category||'자유',['자유','매년메모','매년할일','매년일정']],['month','월 (1~12, 언제든 / 매년일정은 05-15 형식)','text',r.month],['content','내용','textarea',r.content]];},'content'],
   Budget:['지출',function(r){return [['budgetName','예산명','select',r.budgetName,budgetNames()],['date','날짜','date',r.date||D.today],['item','품목','text',r.item],['amount','금액(원)','number',r.amount||''],['status','상태','select',r.status||'계획',['계획','품의완료','결제완료','정산완료']],['note','메모','text',r.note]];},'item'],
@@ -316,11 +334,11 @@ var VIEWS={};
 function hidden(t){ return !unlocked&&t.id.charAt(0)==='F'; }
 function taskText(t){ return hidden(t)?'후속 확인 🔒':t.content; }
 function taskRow(t){
-  return '<div class="item task'+(t.done?' done':'')+'"><span class="tag">'+esc(t.tag)+'</span>'+
+  return '<div class="item task'+(t.done?' done':'')+(t.urgent&&!t.done?' urgent':'')+'"><span class="tag">'+esc(t.tag)+'</span>'+
     '<span class="grow" data-act="edit" data-table="Tasks" data-id="'+esc(t.id)+'">'+esc(taskText(t))+
     (!t.done&&t.date<D.today?' <span class="late sub">'+md(t.date)+'부터</span>':'')+
     (t.date>D.today?' <span class="sub">'+md(t.date)+'</span>':'')+'</span>'+
-    '<span class="row acts">'+btn('done','✓',{id:t.id},'ic'+(t.done?' on':''))+btn('defer','→',{id:t.id},'ic')+btn('del','✕',{table:'Tasks',id:t.id},'ic')+'</span></div>';
+    '<span class="row acts">'+btn('done','✓',{id:t.id},'ic'+(t.done?' on':''))+btn('urgent','!',{id:t.id},'ic'+(t.urgent?' on':''))+btn('defer','→',{id:t.id},'ic')+btn('del','✕',{table:'Tasks',id:t.id},'ic')+'</span></div>';
 }
 function planKey(cls,sub){ return (String(cls).split('-')[0])+'|'+sub; }
 function planOf(cls,sub){ return (D.settings.plans||{})[planKey(cls,sub)]||[]; }
@@ -381,7 +399,7 @@ VIEWS.home=function(){
 
   loadMeal();
   var heading='<div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">오늘 할 일</h2>'+btn('past','지난 할 일')+'</div>';
-  return backupCard()+(neisSchool()&&meals[D.today]?card('🍚 오늘 급식','<div>'+esc(meals[D.today])+'</div>'):'')+
+  return urgentCard()+backupCard()+(neisSchool()&&meals[D.today]?card('🍚 오늘 급식','<div>'+esc(meals[D.today])+'</div>'):'')+
     '<div class="cols"><div>'+card('',heading+tasks)+card('오늘의 시간표',periodBlocks())+'</div><div>'+
     card('',btn('quick','＋ 빠른 학생 기록',{},'main')+(chips?'<div class="row wrapf" style="margin-top:10px">'+chips+'</div>':''))+
     (due?card('마감 임박 (D-3)',due):'')+
@@ -599,7 +617,7 @@ function settingsModal(){
   s.periods.forEach(function(p){ fields.push(['p'+p.period,p.period+'교시 (시작-끝)','text',p.start+'-'+p.end]); });
   TABS.slice(1).forEach(function(t){ fields.push(['tab_'+t[0],t[1]+' 탭 보이기','checkbox',s.tabs[t[0]]!==false]); });
   fields.push(['skipWeekend','미루기 할 때 주말 건너뛰기','checkbox',s.skipWeekend]);
-  fields.push(['font','글꼴','select',s.font||'cute',[['cute','귀여운 (기본)'],['clean','깔끔한 고딕'],['nanum','나눔고딕'],['hand','손글씨'],['serif','명조']]]);
+  fields.push(['font','글꼴','select',s.font||'cute',[['cute','귀여운 (기본)'],['clean','깔끔한 고딕'],['nanum','나눔고딕'],['hand','개구 손글씨'],['serif','고운바탕'],['myeongjo','나눔명조'],['plex','IBM 플렉스 고딕'],['dohyeon','도현'],['melody','하이멜로디'],['pen','나눔손글씨 펜']]]);
   fields.push(['theme','테마 색','select',s.theme,[['green','초록'],['blue','파랑'],['pink','분홍'],['purple','보라'],['orange','주황']]]);
   form('설정',fields,function(v){
     var c;
@@ -696,7 +714,7 @@ var FORMS={
     var text=$('tText').value.trim();
     if(!text) return toast('내용을 입력해 주세요',true);
     var p=parseTask(text,D.today), tag=$('tTag').value||p.tag;
-    save('Tasks',{date:p.date,tag:tag,content:p.content},p.date===D.today?'추가했어요':dayLabel(p.date)+' 예정으로 추가했어요',function(){ clear('tText'); });
+    save('Tasks',{date:p.date,tag:tag,content:p.content,urgent:p.urgent},p.date===D.today?'추가했어요':dayLabel(p.date)+' 예정으로 추가했어요',function(){ clear('tText'); });
   },
   memo:function(){ quickAdd('Memos',{category:'자유',content:$('quickMemo').value.trim()},['quickMemo']); },
   check:function(){ quickAdd('Tasks',{tag:'월간',date:calMonth,content:$('cText').value.trim()},['cText']); },
@@ -1213,7 +1231,8 @@ setInterval(function(){ if(D&&tab==='home'&&$('modal').style.display!=='flex') d
 
 /* ───── 한 칸 입력: 날짜·분류 자동 ───── */
 function parseTask(text,today){
-  var date=today, content=text, m;
+  var date=today, content=text, urgent=false;
+  if(/^!|(^|\s)긴급(?=\s|$)/.test(content)){ urgent=true; content=content.replace(/^!\s*/,'').replace(/(^|\s)긴급(?=\s|$)/,' ').replace(/\s+/g,' ').trim(); }
   function take(re,make){
     var found=content.match(re);
     if(!found) return false;
@@ -1241,7 +1260,7 @@ function parseTask(text,today){
   if(/행사|졸업|입학|축제|체험학습|대회/.test(content)) tag='행사';
   else if(/가정통신문|상담|학급|조회|종례|출결|학부모|담임/.test(content)) tag='담임';
   else if(/학습지|활동지|수업|수행|평가|진도|\d-\d/.test(content)) tag='수업';
-  return {date:date, tag:tag, content:content||text};
+  return {date:date, tag:tag, content:content||text, urgent:urgent};
 }
 function dayLabel(date){ return md(date)+'('+DAYS[dt(date).getDay()]+')'; }
 function hintTask(){
@@ -1250,7 +1269,7 @@ function hintTask(){
   var text=input.value.trim();
   if(!text){ box.textContent=''; return; }
   var p=parseTask(text,D.today);
-  box.textContent='→ '+dayLabel(p.date)+' · '+($('tTag').value||p.tag)+' · '+p.content;
+  box.textContent='→ '+(p.urgent?'🚨 긴급 · ':'')+dayLabel(p.date)+' · '+($('tTag').value||p.tag)+' · '+p.content;
 }
 document.addEventListener('input',function(e){ if(D&&e.target.id==='tText') hintTask(); });
 document.addEventListener('change',function(e){ if(D&&e.target.id==='tTag') hintTask(); });
@@ -1288,7 +1307,7 @@ Object.assign(ACT,{
 });
 /* ───── 엑셀 내보내기 (보기·인쇄용) ───── */
 var SHEETS=[
-  ['할 일','Tasks',[['날짜','date'],['분류','tag'],['내용','content'],['완료','done'],['원래 날짜','deferredFrom']]],
+  ['할 일','Tasks',[['날짜','date'],['분류','tag'],['내용','content'],['완료','done'],['원래 날짜','deferredFrom'],['긴급','urgent']]],
   ['시간표','Timetable',[['요일','dayOfWeek'],['교시','period'],['반','className'],['과목','subject']]],
   ['진도','Lessons',[['반','className'],['과목','subject'],['진도','lastProgress'],['다음 시간 메모','nextNote'],['특이사항','notes'],['마지막 기록','updatedAt']]],
   ['학생 기록','StudentsLog',[['날짜','date'],['학생','studentCode'],['구분','type'],['태그','tags'],['내용','content'],['후속 필요','followUp'],['후속 완료','done']]],
@@ -1323,6 +1342,23 @@ function excel(){
     }).catch(function(){ toast('엑셀 파일을 만들지 못했어요. 인터넷 연결을 확인해 주세요',true); });
   });
 }
+/* 설정창 글꼴 미리보기 */
+function fontPreview(select){
+  var box=$('fontPreview');
+  if(!box){ box=document.createElement('div'); box.id='fontPreview'; box.innerHTML='<b>오늘의 시간표</b>3-2 역사 · 프랑스 혁명 2차시 (12/30) ✓'; select.after(box); }
+  box.dataset.font=select.value;
+}
+var openSettings=settingsModal;
+settingsModal=function(){ openSettings(); fontPreview($('box').querySelector('[name=font]')); };
+ACT.settings=settingsModal;
+document.addEventListener('change',function(e){ if(e.target.name==='font') fontPreview(e.target); });
+/* ───── 긴급 할 일 ───── */
+function urgentCard(){
+  var list=D.Tasks.filter(function(t){ return t.urgent&&!t.done; }).sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
+  if(!list.length) return '';
+  return '<div class="card urgentcard"><h2>🚨 긴급 '+list.length+'건</h2>'+list.map(taskRow).join('')+'</div>';
+}
+ACT.urgent=function(d){ var t=find('Tasks',d.id); call('saveRecord',['Tasks',{id:d.id,urgent:!t.urgent}],function(){ render(); },t.urgent?'긴급 표시를 껐어요':'긴급으로 표시했어요'); };
 start();
 </script>
 </body>
