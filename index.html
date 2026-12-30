@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="교무수첩">
 <title>교무수첩</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Dodum&family=Jua&family=Nanum+Gothic:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--c:#4f7d5c;--soft:#e8f0e7;--bg:#faf7f0;--card:#fffdf9;--ink:#3d382f;--sub:#8a8274;--line:#ece5d6;--warn:#c0533f}
 *{box-sizing:border-box}
@@ -65,7 +65,77 @@ label.chk{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:14p
 @keyframes r{to{transform:rotate(360deg)}}
 #toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:40;display:none;background:#38342c;color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:92vw}
 #toast.err{background:var(--warn)}
-@media(max-width:760px){.wrap{padding:12px 12px 76px}#fab{display:block}#fab[hidden]{display:none}.cols{grid-template-columns:minmax(0,1fr)}h1{font-size:19px}.card{padding:14px}.day{min-height:70px}.item.task{flex-wrap:wrap}.item.task .grow{flex-basis:60%}.item.task .acts{margin-left:auto}}
+@media(max-width:760px){.wrap{padding:12px 12px 76px}#fab{display:block}#fab[hidden]{display:none}.cols{grid-template-columns:minmax(0,1fr)}h1{font-size:19px}.card{padding:14px}.day{min-height:70px}}
+
+/* 디자인 */
+.item.task,.item.task .grow{flex-wrap:nowrap}
+.item.task .grow{flex:1 1 0}
+.item.task .acts{display:contents}
+.item.task [data-act=done]{order:-1;width:30px;min-height:30px;border-radius:50%;border:2px solid var(--c);color:transparent}
+.item.task [data-act=done].on{background:var(--c);color:#fff}
+.item.task [data-act=defer],.item.task [data-act=del]{width:30px;border:0;background:none;color:var(--sub)}
+.tag[data-cat="담임"]{background:#e3f0e4;color:#2f6b40}
+.tag[data-cat="수업"]{background:#e4eefa;color:#2d5f8f}
+.tag[data-cat="업무"]{background:#f6ecd9;color:#855a14}
+.tag[data-cat="행사"]{background:#f8e6ee;color:#a03f66}
+.item.now{border:2px solid var(--c);background:var(--soft);border-radius:14px;padding:9px 10px}
+.nowmark{font-size:11px;background:var(--c);color:#fff;border-radius:6px;padding:0 6px;margin-left:6px}
+body.big .wrap,body.big #modal .card{zoom:1.14}
+#tabbar{display:none}
+@media(max-width:760px){
+  nav{display:none}
+  header{margin-bottom:14px}
+  .wrap{padding-bottom:92px}
+  #tabbar:not([hidden]){display:flex;position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  #tabbar button{flex:1;border:0;background:none;font-size:13px;min-height:44px}
+  #tabbar button.on{background:var(--soft);color:var(--c);font-weight:700}
+  #fab{bottom:74px}
+  #toast{bottom:132px}
+}@media(min-width:1000px){
+  .wrap{max-width:1360px;padding:22px 28px 28px 204px}
+  nav{position:fixed;left:0;top:0;bottom:0;width:176px;flex-direction:column;gap:4px;padding:24px 12px;background:var(--card);border-right:1px solid var(--line);overflow-y:auto}
+  nav:empty{display:none}
+  nav button{border:0;background:none;text-align:left;border-radius:12px;padding:10px 14px}
+  nav button.on{background:var(--soft)}
+  header{margin-bottom:18px}
+}
+@media(min-width:1200px){
+  body[data-tab=home] .cols{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}
+  body[data-tab=home] .cols>div:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+}
+/* 꾸미기 */
+body{--font:'Gowun Dodum','Noto Sans KR','Apple SD Gothic Neo',sans-serif;--head:'Jua','Gowun Dodum',sans-serif}
+body[data-font=clean]{--font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;--head:var(--font)}
+body[data-font=nanum]{--font:'Nanum Gothic','Apple SD Gothic Neo',sans-serif;--head:var(--font)}
+body[data-font=hand]{--font:'Gaegu','Gowun Dodum',cursive;--head:var(--font);font-size:17px}
+body[data-font=serif]{--font:'Gowun Batang','Nanum Myeongjo',serif;--head:var(--font)}
+body,button,input,select,textarea{font-family:var(--font)}
+h1,h2,nav button,.period b,.item>b{font-family:var(--head);font-weight:400}
+body:not([data-font=cute]) h1,body:not([data-font=cute]) h2{font-weight:700}
+body{background-image:radial-gradient(var(--soft) 1.5px,transparent 1.5px);background-size:22px 22px}
+.card{border:1.5px solid var(--soft);border-radius:26px;box-shadow:0 4px 0 var(--soft)}
+button{border-radius:999px}
+input,select,textarea{border-radius:16px}
+.day,.cell{border-radius:14px}
+.tag{border-radius:99px;padding:1px 9px}
+h2:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);opacity:.55;margin-right:7px;vertical-align:1px}
+nav button,#tabbar button{border-radius:18px}
+nav button[data-tab]:before,#tabbar button:before{display:block;font-size:17px}
+nav button[data-tab]:before{display:inline-block;width:28px}
+button[data-tab=home]:before{content:'🏡'}
+button[data-tab=calendar]:before{content:'🗓️'}
+button[data-tab=lesson]:before{content:'✏️'}
+button[data-tab=student]:before{content:'🌱'}
+button[data-tab=memo]:before{content:'💌'}
+button[data-tab=budget]:before{content:'🪙'}
+button[data-tab=info]:before{content:'📮'}
+#tabbar [data-act=more]:before{content:'🧺'}
+@media(min-width:1000px){
+  nav{gap:8px;background:var(--bg)}
+  nav button{border:1.5px solid var(--line);background:var(--card)}
+  nav button.on{border-color:var(--c);background:var(--soft);box-shadow:0 3px 0 var(--c)}
+}
+.hint{font-size:12px;color:var(--c);min-height:18px}
 </style>
 </head>
 <body>
@@ -85,13 +155,14 @@ label.chk{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:14p
     <label>비밀번호</label><input id="pw" type="password" autocomplete="current-password" required>
     <button class="main" style="width:100%;margin-top:16px">로그인</button></form>
 </div>
+<div id="tabbar" hidden></div>
 <div id="modal"><div class="card" id="box"></div></div>
 <div id="spin">처리 중…</div>
 <div id="toast" role="status"></div>
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, reauthenticateWithCredential, EmailAuthProvider } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, writeBatch, waitForPendingWrites, terminate, clearIndexedDbPersistence } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 /* ▼▼▼ 1) Firebase 콘솔에서 복사한 값으로 이 블록만 바꿔 주세요 ▼▼▼ */
 const firebaseConfig = {
@@ -198,6 +269,7 @@ var EDIT={
   InfoBox:['정보',function(r){return [['category','분류','select',r.category||'내선번호',['내선번호','업무사이트','양식·문서','기타']],['title','제목','text',r.title],['value','번호·값 (내선번호·공용 연락처)','text',r.value],['link','링크 (https://)','url',r.link],['note','메모','text',r.note],['pinned','즐겨찾기(홈에 고정)','checkbox',r.pinned]];},'title']
 };
 function edit(table,id,preset){
+  if(!unlocked&&(table==='StudentsLog'||(table==='Tasks'&&String(id).charAt(0)==='F'))) return gate(function(){ edit(table,id,preset); });
   var r=id?find(table,id):(preset||{}), def=EDIT[table];
   form(def[0]+(id?' 수정':' 추가'), def[1](r), function(v){
     if(!v[def[2]]) return toast('필수 내용을 입력해 주세요', true);
@@ -224,7 +296,9 @@ function renderHeader(){
 
 /* 다시 그려도 쓰던 글이 사라지지 않게 data-keep 입력값을 보존 */
 function render(){
-  if(!D) return;
+  if(!D){ $('tabbar').hidden=true; return; }
+  document.body.dataset.tab=tab;
+  document.body.dataset.font=D.settings.font||'cute';
   var kept={}, focus=document.activeElement&&document.activeElement.id;
   var tags=Array.prototype.map.call(document.querySelectorAll('#view .stag.on'),function(b){return b.dataset.tag;});
   document.querySelectorAll('[data-keep]').forEach(function(e){ kept[e.id]=e.type==='checkbox'?e.checked:e.value; });
@@ -234,27 +308,48 @@ function render(){
   tags.forEach(function(t){ var b=document.querySelector('#view .stag[data-tag="'+t+'"]'); if(b) b.classList.add('on'); });
   for(var id in kept){ var e=$(id); if(e){ if(e.type==='checkbox') e.checked=kept[id]; else e.value=kept[id]; } }
   if(focus&&$(focus)&&$('modal').style.display!=='flex') $(focus).focus();
+  decorate(); hintTask();
 }
 var VIEWS={};
 
 /* ───── 00 홈 ───── */
+function hidden(t){ return !unlocked&&t.id.charAt(0)==='F'; }
+function taskText(t){ return hidden(t)?'후속 확인 🔒':t.content; }
 function taskRow(t){
   return '<div class="item task'+(t.done?' done':'')+'"><span class="tag">'+esc(t.tag)+'</span>'+
-    '<span class="grow" data-act="edit" data-table="Tasks" data-id="'+esc(t.id)+'">'+esc(t.content)+
+    '<span class="grow" data-act="edit" data-table="Tasks" data-id="'+esc(t.id)+'">'+esc(taskText(t))+
     (!t.done&&t.date<D.today?' <span class="late sub">'+md(t.date)+'부터</span>':'')+
     (t.date>D.today?' <span class="sub">'+md(t.date)+'</span>':'')+'</span>'+
     '<span class="row acts">'+btn('done','✓',{id:t.id},'ic'+(t.done?' on':''))+btn('defer','→',{id:t.id},'ic')+btn('del','✕',{table:'Tasks',id:t.id},'ic')+'</span></div>';
 }
+function planKey(cls,sub){ return (String(cls).split('-')[0])+'|'+sub; }
+function planOf(cls,sub){ return (D.settings.plans||{})[planKey(cls,sub)]||[]; }
+function lessonOf(cls,sub){ return D.Lessons.filter(function(l){return l.className===cls&&l.subject===sub;})[0]||{}; }
+/* 시간표에 있는 반·과목은 따로 등록하지 않아도 나옵니다. */
+function classPairs(){
+  var seen={};
+  D.Timetable.concat(D.Lessons).forEach(function(x){ if(x.className&&x.subject) seen[x.className+'|'+x.subject]={cls:x.className,sub:x.subject}; });
+  return Object.keys(seen).sort().map(function(k){return seen[k];});
+}
+function nextText(cls,sub){
+  var l=lessonOf(cls,sub), plan=planOf(cls,sub), step=l.step||0;
+  var next=plan.length?(plan[step]||'진도표 끝'):(l.lastProgress?'지난: '+l.lastProgress:'진도 미기록');
+  var last=notesOf(cls,sub).slice(-1)[0];
+  return esc(next)+(l.nextNote?' · 📌 '+esc(l.nextNote):'')+(last?'<br>📝 '+md(last.date)+' '+esc(last.text):'');
+}
+function doneButton(cls,sub){
+  var today=lessonOf(cls,sub).updatedAt===D.today;
+  return btn('note','📝',{cls:cls,sub:sub},'ic')+btn('advance','✓',{cls:cls,sub:sub},'ic'+(today?' on':''));
+}
 function periodBlocks(){
   var wd=dt(D.today).getDay();
   if(wd===0||wd===6) return none('주말이에요. 푹 쉬세요.');
-  return D.settings.periods.map(function(p){
+  var rows=D.settings.periods.map(function(p){
     var s=D.Timetable.filter(function(x){return x.dayOfWeek===wd&&x.period===p.period;})[0];
-    var les=s&&D.Lessons.filter(function(l){return l.className===s.className&&l.subject===s.subject;})[0];
-    return btn(s?'lesson':'slot',
-      '<b>'+p.period+'교시</b><span class="grow">'+(s?esc(s.className)+' '+esc(s.subject)+(les&&les.nextNote?'<br><span class="sub">'+esc(les.nextNote)+'</span>':''):'<span class="sub">빈 시간</span>')+'</span><span class="sub">'+esc(p.start)+'</span>',
-      s?{cls:s.className,sub:s.subject}:{day:wd,period:p.period}, 'period'+(s?'':' empty'));
+    if(!s) return '';
+    return '<div class="item"><b>'+p.period+'교시</b><span class="grow" data-act="place" data-cls="'+esc(s.className)+'" data-sub="'+esc(s.subject)+'">'+esc(s.className+' '+s.subject)+'<br><span class="sub">'+nextText(s.className,s.subject)+'</span></span>'+doneButton(s.className,s.subject)+'</div>';
   }).join('');
+  return rows||none('오늘은 수업이 없어요.');
 }
 VIEWS.home=function(){
   var today=D.today, month=String(Number(today.slice(5,7))), ym=today.slice(0,7);
@@ -263,11 +358,11 @@ VIEWS.home=function(){
   now.sort(function(a,b){return (a.done-b.done)||a.date.localeCompare(b.date);});
   var later=days.filter(function(t){return t.date>today&&!t.done;}).sort(function(a,b){return a.date.localeCompare(b.date);});
 
-  var tasks='<form data-form="task" class="row"><select id="tTag" data-keep style="width:102px;flex:none">'+options(TASK_TAGS,'업무')+'</select>'+
-    '<input id="tText" data-keep placeholder="할 일 한 줄 입력"><button class="main" style="white-space:nowrap">추가</button></form>'+
+  var tasks='<form data-form="task" class="row"><select id="tTag" data-keep style="width:102px;flex:none">'+options([['','자동']].concat(TASK_TAGS))+'</select>'+
+    '<input id="tText" data-keep placeholder="예: 내일 3-2 학습지 인쇄"><button class="main" style="white-space:nowrap">추가</button></form><div id="taskHint" class="hint"></div>'+
     (now.map(taskRow).join('')||'<p class="sub">오늘 할 일이 없어요.</p>')+
     (later.length?'<details id="later"><summary class="sub">예정된 일 '+later.length+'건</summary>'+later.map(taskRow).join('')+'</details>':'')+
-    (now.some(function(t){return !t.done;})?'<div style="margin-top:12px">'+btn('deferAll','미완료 일 전체 내일로 보내기')+'</div>':'');
+    '<div style="margin-top:12px">'+btn('wrapUp','🌙 하루 마무리')+'</div>';
 
   var due=D.AdminDocs.filter(function(a){return a.status!=='완료'&&a.dueDate&&a.dueDate<=add(today,3);})
     .sort(function(a,b){return a.dueDate.localeCompare(b.dueDate);})
@@ -284,7 +379,10 @@ VIEWS.home=function(){
   var chips=D.InfoBox.filter(function(i){return i.pinned;}).slice(0,5)
     .map(function(i){return btn('chip',esc(i.title)+(i.value?' '+esc(i.value):''),{id:i.id});}).join('');
 
-  return '<div class="cols"><div>'+card('오늘 할 일',tasks)+card('오늘의 시간표',periodBlocks())+'</div><div>'+
+  loadMeal();
+  var heading='<div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">오늘 할 일</h2>'+btn('past','지난 할 일')+'</div>';
+  return backupCard()+(neisSchool()&&meals[D.today]?card('🍚 오늘 급식','<div>'+esc(meals[D.today])+'</div>'):'')+
+    '<div class="cols"><div>'+card('',heading+tasks)+card('오늘의 시간표',periodBlocks())+'</div><div>'+
     card('',btn('quick','＋ 빠른 학생 기록',{},'main')+(chips?'<div class="row wrapf" style="margin-top:10px">'+chips+'</div>':''))+
     (due?card('마감 임박 (D-3)',due):'')+
     (monthly?card('이번 달 할 일',monthly):'')+
@@ -304,9 +402,11 @@ function eventsOn(date){
   D.Memos.forEach(function(m){ if(m.category==='매년일정'&&m.month===date.slice(5)) list.push(m.content); });
   D.AdminDocs.forEach(function(a){ if(a.dueDate===date&&a.status!=='완료') list.push('마감: '+a.title); });
   D.Tasks.forEach(function(t){ if(t.date===date&&t.tag==='행사') list.push(t.content); });
-  return list;
+  var school=schedules[date.slice(0,7)];
+  return list.concat(school&&school[date]||[]);
 }
 VIEWS.calendar=function(){
+  loadSchedule(calMonth);
   var first=dt(calMonth+'-01'), m=first.getMonth(), y=first.getFullYear();
   var last=new Date(y,m+1,0).getDate(), cells='', weekend='', started=false;
   ['월','화','수','목','금'].forEach(function(d){cells+='<div class="head">'+d+'</div>';});
@@ -336,11 +436,12 @@ VIEWS.lesson=function(){
       grid+=btn('slot',s?esc(s.className)+'<br>'+esc(s.subject):'',{day:d,period:p.period},'cell'+(s?' on':''));
     }
   });
-  var list=D.Lessons.slice().sort(function(a,b){return (a.className+a.subject).localeCompare(b.className+b.subject);}).map(function(l){
-    return '<div class="item" data-act="lesson" data-cls="'+esc(l.className)+'" data-sub="'+esc(l.subject)+'"><span class="tag">'+esc(l.className)+' '+esc(l.subject)+'</span><span class="grow">'+esc(l.lastProgress||'진도 미기록')+'<br><span class="sub">다음: '+esc(l.nextNote||'-')+'</span></span><span class="sub">'+md(l.updatedAt)+'</span></div>';
+  var rows=classPairs().map(function(p){
+    var plan=planOf(p.cls,p.sub), step=lessonOf(p.cls,p.sub).step||0;
+    return '<div class="item"><span class="tag">'+esc(p.cls+' '+p.sub)+'</span><span class="grow" data-act="place" data-cls="'+esc(p.cls)+'" data-sub="'+esc(p.sub)+'">'+nextText(p.cls,p.sub)+(plan.length?'<div class="bar"><i style="width:'+Math.min(100,step/plan.length*100)+'%"></i></div>':'')+'</span>'+doneButton(p.cls,p.sub)+'</div>';
   }).join('');
-  return card('주간 시간표 <span class="sub">칸을 눌러 등록·수정</span>',grid+'</div>')+
-    card('반별 진도',(list||none('아직 기록이 없어요.'))+'<div style="margin-top:12px">'+btn('lesson','＋ 반·과목 추가',{cls:'',sub:''})+'</div>');
+  return card('반별 진도 <span class="sub">✓ 누르면 다음 차시로</span>',(rows||none('시간표를 등록하면 반이 자동으로 나와요.'))+'<div style="margin-top:12px">'+btn('plans','진도표 입력',{},'main')+'</div>')+
+    card('주간 시간표 <span class="sub">칸을 눌러 등록·수정</span>',grid+'</div>');
 };
 function lessonModal(cls,sub){
   var l=D.Lessons.filter(function(x){return x.className===cls&&x.subject===sub;})[0]||{};
@@ -386,13 +487,14 @@ function logRows(){
   }).join('')||none('해당하는 기록이 없어요.');
 }
 VIEWS.student=function(){
+  if(!unlocked) return card('🔒 학생 기록','<p>PIN을 입력하면 열려요.</p>'+btn('unlock','PIN 입력',{},'main'));
   var classes={}; students().forEach(function(s){ if(classOf(s)) classes[classOf(s)]=1; });
   var list='<div class="row wrapf"><select data-filter="cls" style="width:110px">'+options([['','전체 반']].concat(Object.keys(classes).sort()),filter.cls)+'</select>'+
     '<select data-filter="stu" style="width:160px">'+options([['','전체 학생']].concat(students()),filter.stu)+'</select>'+
     '<select data-filter="tag" style="width:130px">'+options([['','전체 태그']].concat(TAGS),filter.tag)+'</select></div>'+
     '<input id="fq" data-search="student" value="'+esc(filter.q)+'" placeholder="검색" style="margin:8px 0"><div id="results">'+logRows()+'</div>'+
     '<div class="row wrapf" style="margin-top:12px">'+btn('copyLogs','학생별 기록 텍스트 복사')+'<label class="chk" style="margin:0"><input type="checkbox" id="withCounsel" data-keep>상담 기록 포함</label></div>';
-  return '<div class="privacy">개인정보 주의: 실명·민감 정보 대신 번호와 초성(1-2-05, 김○○)으로 기록해 주세요.</div><div class="cols"><div>'+card('기록 찾아보기',list)+'</div><div>'+card('새 기록',recordForm())+'</div></div>';
+  return '<div style="text-align:right;margin-bottom:8px">'+btn('lock','🔒 지금 잠그기')+'</div><div class="privacy">개인정보 주의: 실명·민감 정보 대신 번호와 초성(1-2-05, 김○○)으로 기록해 주세요.</div><div class="cols"><div>'+card('기록 찾아보기',list)+'</div><div>'+card('새 기록',recordForm())+'</div></div>';
 };
 function copyLogs(){
   var all=$('withCounsel').checked, group={};
@@ -497,11 +599,12 @@ function settingsModal(){
   s.periods.forEach(function(p){ fields.push(['p'+p.period,p.period+'교시 (시작-끝)','text',p.start+'-'+p.end]); });
   TABS.slice(1).forEach(function(t){ fields.push(['tab_'+t[0],t[1]+' 탭 보이기','checkbox',s.tabs[t[0]]!==false]); });
   fields.push(['skipWeekend','미루기 할 때 주말 건너뛰기','checkbox',s.skipWeekend]);
+  fields.push(['font','글꼴','select',s.font||'cute',[['cute','귀여운 (기본)'],['clean','깔끔한 고딕'],['nanum','나눔고딕'],['hand','손글씨'],['serif','명조']]]);
   fields.push(['theme','테마 색','select',s.theme,[['green','초록'],['blue','파랑'],['pink','분홍'],['purple','보라'],['orange','주황']]]);
   form('설정',fields,function(v){
     var c;
     try{
-      c={notebookTitle:v.notebookTitle||'교무수첩',nickname:v.nickname,homeroomClass:v.homeroomClass,schoolYear:v.schoolYear,theme:v.theme,skipWeekend:v.skipWeekend,
+      c={notebookTitle:v.notebookTitle||'교무수첩',nickname:v.nickname,homeroomClass:v.homeroomClass,schoolYear:v.schoolYear,theme:v.theme,font:v.font,skipWeekend:v.skipWeekend,
         vacations:parseLines(v.vacations,'name'),events:parseLines(v.events,'title'),tabs:{},
         periods:s.periods.map(function(p){
           var m=v['p'+p.period].match(/^(\d{1,2}:\d{2})\s*[-~]\s*(\d{1,2}:\d{2})$/);
@@ -511,29 +614,42 @@ function settingsModal(){
     }catch(e){ return toast(e.message,true); }
     TABS.slice(1).forEach(function(t){ c.tabs[t[0]]=v['tab_'+t[0]]; });
     call('saveSettings',[c],function(){ closeModal(); render(); },'설정을 저장했어요');
-  }, btn('backup','백업 내보내기')+btn('importFile','백업 가져오기')+btn('addSample','예시 넣기')+btn('removeSample','예시 지우기')+btn('logout','로그아웃'));
+  }, btn('newYear','새 학년 시작')+btn('neis','나이스 연결')+btn('resetPin','PIN 변경')+btn('big',D.settings.big?'글자 보통으로':'글자 크게')+btn('backup','백업 내보내기')+btn('excel','엑셀 내보내기')+btn('importFile','백업 가져오기')+btn('addSample','예시 넣기')+btn('removeSample','예시 지우기')+btn('logout','로그아웃'));
 }
+/* 학생 기록이 들어가므로 PIN 확인 후 저장합니다. PIN과 인증키는 제외합니다. */
 function backup(){
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));
-  a.download='teacher-notebook-backup-'+D.today+'.json';
-  document.body.appendChild(a); a.click(); a.remove();
-  toast('백업 파일을 만들었어요');
+  gate(function(){
+    var data=Object.assign({},D,{settings:Object.assign({},D.settings,{pinHash:undefined,neis:undefined})});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    a.download='teacher-notebook-backup-'+D.today+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    call('saveSettings',[{lastBackup:D.today}],function(){ render(); },'백업 파일을 만들었어요');
+  });
+}
+/* 마지막 백업 후 30일이 지나면 홈에 알려 줍니다. */
+function backupCard(){
+  var s=D.settings;
+  if(s.backupLater&&s.backupLater>D.today) return '';
+  var due=s.lastBackup ? add(s.lastBackup,30)<=D.today : D.Tasks.length+D.StudentsLog.length+D.Memos.length>=20;
+  if(!due) return '';
+  return card('💾 백업할 때예요','<div class="row wrapf"><span class="grow sub">'+(s.lastBackup?'마지막 백업 '+s.lastBackup:'아직 백업한 적이 없어요')+'</span>'+btn('backup','지금 백업',{},'main')+btn('backupLater','7일 뒤에')+'</div>');
 }
 
 /* ───── 클릭 동작 ───── */
 var ACT={
   tab:function(d){ tab=d.tab; justDone={}; $('view').innerHTML=''; render(); window.scrollTo(0,0); },
-  importFile:function(){ $('file').click(); }, addSample:addSample, removeSample:removeSample, logout:logout, settings:settingsModal, close:closeModal, backup:backup,
+  importFile:function(){ gate(function(){ settingsModal(); $('file').click(); }); }, excel:excel, addSample:addSample, removeSample:removeSample, logout:logout, settings:settingsModal, close:closeModal, backup:backup,
   edit:function(d){ edit(d.table,d.id); },
   del:function(d){ remove(d.table,d.id); },
   done:function(d){ var t=find('Tasks',d.id); justDone[t.id]=1; save('Tasks',{id:t.id,done:!t.done},t.done?'되돌렸어요':'완료!'); },
   defer:function(d){ call('deferTask',[d.id],function(res){ apply(res); render(); toast(md(res.record.date)+'로 미뤘어요'); }); },
-  deferAll:function(){ call('deferAllUnfinished',[],function(res){ apply(res); render(); toast(res.count+'건을 다음 날로 보냈어요'); }); },
+  wrapUp:wrapUpModal,
+  backupLater:function(){ call('saveSettings',[{backupLater:add(D.today,7)}],function(){ render(); },'7일 뒤에 다시 알려드릴게요'); },
   lesson:function(d){ lessonModal(d.cls,d.sub); },
   slot:function(d){ slotModal(Number(d.day),Number(d.period)); },
   delLesson:function(d){ if(confirm('이 진도 기록을 삭제할까요?')) call('deleteLesson',[d.cls,d.sub],setRows('Lessons',closeModal),'삭제했어요'); },
-  quick:function(){ openModal('<h2>빠른 학생 기록</h2>'+recordForm()+'<div>'+btn('close','닫기')+'</div>'); },
+  quick:function(){ gate(openQuick); },
   tag:function(d,el){ el.classList.toggle('on'); },
   copyLogs:copyLogs,
   chip:function(d){
@@ -576,7 +692,12 @@ function quickAdd(table,record,ids){
   save(table,record,'저장했어요',function(){ clear.apply(null,ids); });
 }
 var FORMS={
-  task:function(){ quickAdd('Tasks',{tag:$('tTag').value,content:$('tText').value.trim()},['tText']); },
+  task:function(){
+    var text=$('tText').value.trim();
+    if(!text) return toast('내용을 입력해 주세요',true);
+    var p=parseTask(text,D.today), tag=$('tTag').value||p.tag;
+    save('Tasks',{date:p.date,tag:tag,content:p.content},p.date===D.today?'추가했어요':dayLabel(p.date)+' 예정으로 추가했어요',function(){ clear('tText'); });
+  },
   memo:function(){ quickAdd('Memos',{category:'자유',content:$('quickMemo').value.trim()},['quickMemo']); },
   check:function(){ quickAdd('Tasks',{tag:'월간',date:calMonth,content:$('cText').value.trim()},['cText']); },
   yearly:function(){
@@ -783,7 +904,7 @@ function start(){
   onAuthStateChanged(auth,function(user){
     stopListening();
     if(user){ uid=user.uid; loginScreen(false); $('dateline').textContent='불러오는 중…'; listen(); }
-    else { uid=''; $('view').innerHTML=''; $('nav').innerHTML=''; $('dateline').textContent=''; closeModal(); loginScreen(true); }
+    else { uid=''; unlocked=false; $('tabbar').hidden=true; $('view').innerHTML=''; $('nav').innerHTML=''; $('dateline').textContent=''; closeModal(); loginScreen(true); }
   });
   $('loginForm').onsubmit=function(e){
     e.preventDefault();
@@ -860,7 +981,152 @@ setInterval(function(){ if(D&&D.today!==today()){ D.today=today(); render(); } }
 document.addEventListener('change',function(e){
   if(e.target.id==='file'&&e.target.files[0]){ importBackup(e.target.files[0]); e.target.value=''; }
 });
-start();
+/* ── PIN 잠금 (화면 잠금용) ── */
+var unlocked=false, lastActive=Date.now(), hiddenAt=0;
+async function pinHash(pin){
+  var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid+':'+pin));
+  return Array.from(new Uint8Array(buf)).map(function(x){return x.toString(16).padStart(2,'0');}).join('');
+}
+function pinInputs(){
+  $('box').querySelectorAll('input[type=password]').forEach(function(i){
+    if(i.name.indexOf('pin')===0){ i.inputMode='numeric'; i.maxLength=4; i.autocomplete='off'; }
+  });
+  var first=$('box').querySelector('input'); if(first) first.focus();
+}
+function gate(next){
+  if(unlocked){ lastActive=Date.now(); return next(); }
+  var saved=D.settings.pinHash;
+  function open(){ unlocked=true; lastActive=Date.now(); closeModal(); render(); next(); }
+  if(!saved){
+    form('PIN 만들기',[['pin1','숫자 4자리','password'],['pin2','한 번 더','password']],function(v){
+      if(!/^\d{4}$/.test(v.pin1)||v.pin1!==v.pin2) return toast('같은 숫자 4자리를 두 번 입력해 주세요',true);
+      pinHash(v.pin1).then(function(h){ call('saveSettings',[{pinHash:h}],open,'PIN을 만들었어요'); });
+    });
+  } else {
+    form('🔒 PIN 입력',[['pin','숫자 4자리','password']],function(v){
+      pinHash(v.pin).then(function(h){ if(h===saved) open(); else toast('PIN이 맞지 않아요',true); });
+    }, btn('resetPin','PIN을 잊었어요'));
+  }
+  pinInputs();
+}
+function resetPin(){
+  form('PIN 다시 만들기',[['password','교무수첩 로그인 비밀번호','password']],function(v){
+    var user=auth.currentUser;
+    reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,v.password)).then(function(){
+      unlocked=false;
+      call('saveSettings',[{pinHash:''}],function(){ closeModal(); gate(function(){}); });
+    }).catch(function(){ toast('비밀번호를 확인해 주세요',true); });
+  });
+}
+function lock(){ if(!unlocked) return; unlocked=false; closeModal(); $('view').innerHTML=''; render(); }
+['click','keydown'].forEach(function(name){ document.addEventListener(name,function(){ if(unlocked) lastActive=Date.now(); },true); });
+setInterval(function(){ if(Date.now()-lastActive>5*60000) lock(); },15000);
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden) hiddenAt=Date.now(); else if(hiddenAt&&Date.now()-hiddenAt>60000) lock();
+});
+/* ── 나이스 교육정보 개방 포털 ── */
+var meals={}, schedules={};
+async function neisGet(service,params,key){
+  var q=new URLSearchParams(Object.assign({KEY:key,Type:'json',pIndex:1,pSize:100},params));
+  var res=await (await fetch('https://open.neis.go.kr/hub/'+service+'?'+q)).json();
+  if(res[service]) return res[service][1].row;
+  if(res.RESULT&&res.RESULT.CODE==='INFO-200') return [];
+  throw new Error(res.RESULT?res.RESULT.MESSAGE:'응답을 읽지 못했어요');
+}
+function neisSchool(){ var n=D.settings.neis; return n&&n.code?n:null; }
+function loadMeal(){
+  var n=neisSchool(), day=D.today;
+  if(!n||meals[day]!==undefined) return;
+  meals[day]='';
+  neisGet('mealServiceDietInfo',{ATPT_OFCDC_SC_CODE:n.office,SD_SCHUL_CODE:n.code,MLSV_YMD:day.replace(/-/g,'')},n.key)
+    .then(function(rows){
+      meals[day]=rows.map(function(r){return r.DDISH_NM.split(/<br\s*\/?>/i).join(' · ');}).join(' / ')||'급식 정보 없음';
+      render();
+    }).catch(function(){ meals[day]='급식을 불러오지 못했어요'; render(); });
+}
+function loadSchedule(month){
+  var n=neisSchool();
+  if(!n||schedules[month]) return;
+  schedules[month]={};
+  var ym=month.replace('-','');
+  neisGet('SchoolSchedule',{ATPT_OFCDC_SC_CODE:n.office,SD_SCHUL_CODE:n.code,AA_FROM_YMD:ym+'01',AA_TO_YMD:ym+'31'},n.key)
+    .then(function(rows){
+      rows.forEach(function(r){
+        if(r.EVENT_NM==='토요휴업일') return;
+        var d=r.AA_YMD.replace(/(\d{4})(\d{2})(\d{2})/,'$1-$2-$3');
+        (schedules[month][d]=schedules[month][d]||[]).push(r.EVENT_NM);
+      });
+      render();
+    }).catch(function(){ delete schedules[month]; toast('나이스 학사일정을 불러오지 못했어요',true); });
+}
+function neisModal(){
+  var n=D.settings.neis||{};
+  form('나이스 연결',[['key','인증키','password',n.key],['school','학교 이름 (정식 명칭)','text',n.name]],function(v){
+    if(!v.key||!v.school) return toast('인증키와 학교 이름을 입력해 주세요',true);
+    neisGet('schoolInfo',{SCHUL_NM:v.school},v.key).then(function(rows){
+      var found=rows.filter(function(r){return r.SCHUL_NM===v.school;});
+      if(found.length>1) found=found.filter(function(r){return r.LCTN_SC_NM.indexOf('제주')>=0;});
+      if(found.length!==1) return toast('학교를 하나로 찾지 못했어요. 정식 명칭을 확인해 주세요',true);
+      meals={}; schedules={};
+      call('saveSettings',[{neis:{key:v.key,name:v.school,office:found[0].ATPT_OFCDC_SC_CODE,code:found[0].SD_SCHUL_CODE}}],function(){ closeModal(); render(); },'나이스에 연결했어요');
+    }).catch(function(e){ toast('연결 실패: '+e.message,true); });
+  });
+}
+function notesOf(cls,sub){ return lessonOf(cls,sub).notes||[]; }
+function noteModal(cls,sub,title){
+  var history=notesOf(cls,sub).slice().reverse().map(function(n){
+    return '<div class="item"><span class="sub">'+md(n.date)+'</span><span class="grow">'+esc(n.text)+'</span>'+btn('delNote','✕',{cls:cls,sub:sub,id:n.id},'ic')+'</div>';
+  }).join('');
+  form(esc(title||cls+' '+sub+' 특이사항'),[['text','특이사항 (선택, 한 줄)']],function(v){
+    if(!v.text) return closeModal();
+    var notes=notesOf(cls,sub).concat({id:newId(),date:D.today,text:v.text}).slice(-50);
+    call('saveLesson',[{className:cls,subject:sub,notes:notes}],function(){ closeModal(); render(); },'특이사항을 남겼어요');
+  },'',history);
+  $('box').querySelector('input').focus();
+}
+function ACT_note(d){ noteModal(d.cls,d.sub); }
+function ACT_delNote(d){
+  if(!confirm('이 특이사항을 삭제할까요?')) return;
+  var notes=notesOf(d.cls,d.sub).filter(function(n){return n.id!==d.id;});
+  call('saveLesson',[{className:d.cls,subject:d.sub,notes:notes}],function(){ render(); noteModal(d.cls,d.sub); },'삭제했어요');
+}
+function saveStep(cls,sub,step,last,note,message){
+  var advanced=step>(lessonOf(cls,sub).step||0)&&$('modal').style.display!=='flex';
+  call('saveLesson',[{className:cls,subject:sub,step:step,lastProgress:last,nextNote:note}],function(){
+    closeModal(); render();
+    if(advanced) noteModal(cls,sub,cls+' 진도 저장 완료');
+  },message);
+}
+ACT.advance=function(d){
+  var l=lessonOf(d.cls,d.sub), plan=planOf(d.cls,d.sub), step=l.step||0;
+  if(l.updatedAt===D.today&&!confirm('오늘 이미 기록했어요. 한 번 더 넘길까요?')) return;
+  if(!plan.length) return lessonModal(d.cls,d.sub);
+  if(step>=plan.length) return toast('진도표의 마지막이에요',true);
+  saveStep(d.cls,d.sub,step+1,plan[step],'',d.cls+' '+plan[step]+' 완료');
+};
+ACT.place=function(d){
+  var l=lessonOf(d.cls,d.sub), plan=planOf(d.cls,d.sub);
+  if(!plan.length) return lessonModal(d.cls,d.sub);
+  var list=[[0,'아직 시작 전']].concat(plan.map(function(t,i){return [i+1,t];}));
+  form(esc(d.cls+' '+d.sub),[['step','어디까지 했나요?','select',l.step||0,list],['note','다음 시간에 할 말 (선택)','text',l.nextNote]],function(v){
+    var n=Number(v.step);
+    saveStep(d.cls,d.sub,n,n?plan[n-1]:'',v.note,'저장했어요');
+  });
+};
+ACT.plans=function(){
+  var keys={};
+  classPairs().forEach(function(p){ keys[planKey(p.cls,p.sub)]=1; });
+  var list=Object.keys(keys).sort();
+  if(!list.length) return toast('먼저 시간표를 등록해 주세요',true);
+  form('진도표 입력',list.map(function(k,i){
+    var p=k.split('|');
+    return ['p'+i,esc(p[0]+'학년 '+p[1])+' (한 줄에 한 차시)','textarea',((D.settings.plans||{})[k]||[]).join('\n')];
+  }),function(v){
+    var plans=Object.assign({},D.settings.plans);
+    list.forEach(function(k,i){ plans[k]=v['p'+i].split('\n').map(function(s){return s.trim();}).filter(String); });
+    call('saveSettings',[{plans:plans}],function(){ closeModal(); render(); },'진도표를 저장했어요');
+  });
+};
 /* ───── 새 학년 시작 ───── */
 var YEAR_TABLES=['Tasks','Timetable','Lessons','StudentsLog','Budget','AdminDocs'];
 function newYearModal(){
@@ -894,11 +1160,170 @@ function newYearModal(){
   }, btn('backup','① 백업 내려받기'),
   '<div class="privacy">비우기: 할 일, 시간표, 진도, 학생 기록, 예산, 행정업무, 행사일<br>남기기: 매년 메모·일정, 자유 메모, 정보함, 교시 시간</div>');
 }
-ACT.newYear=newYearModal;
-ACT.settings=function(){
-  settingsModal();
-  $('box').querySelector('form > .row').insertAdjacentHTML('afterbegin',btn('newYear','새 학년 시작'));
+/* ───── 지난 할 일 ───── */
+var past={month:'', q:''};
+function pastRows(){
+  var list=D.Tasks.filter(function(t){
+    var content=taskText(t);
+    return t.tag!=='월간'&&isDay(t.date)&&t.date<=D.today&&(past.q?content.indexOf(past.q)>=0:t.date.slice(0,7)===past.month);
+  }).sort(function(a,b){return b.date.localeCompare(a.date);});
+  var day='';
+  return list.map(function(t){
+    var head=t.date!==day?'<h3>'+t.date+' ('+DAYS[dt(t.date).getDay()]+')</h3>':''; day=t.date;
+    var content=taskText(t);
+    return head+'<div class="item'+(t.done?' done':'')+'"><span class="tag">'+esc(t.tag)+'</span><span class="grow">'+esc(content)+'</span><span class="'+(t.done?'sub':'late')+'">'+(t.done?'완료':'미완료')+'</span></div>';
+  }).join('')||none('해당하는 할 일이 없어요.');
+}
+ACT.past=function(){
+  past={month:D.today.slice(0,7), q:''};
+  openModal('<h2>지난 할 일</h2><input type="month" id="pastMonth" value="'+past.month+'"><input id="pastQ" placeholder="검색 (전체 기간)" style="margin-top:8px"><div id="pastList">'+pastRows()+'</div><div style="text-align:right;margin-top:12px">'+btn('close','닫기')+'</div>');
+  $('pastMonth').oninput=function(){ past.month=this.value; $('pastList').innerHTML=pastRows(); };
+  $('pastQ').oninput=function(){ past.q=this.value.trim(); $('pastList').innerHTML=pastRows(); };
 };
+/* ───── 휴대폰 탭바 · 지금 교시 ───── */
+var MAIN_TABS=[['home','홈'],['lesson','수업'],['student','기록']];
+function shown(key){ return key==='home'||D.settings.tabs[key]!==false; }
+function decorate(){
+  if(!D){ $('tabbar').hidden=true; return; }
+  document.body.classList.toggle('big',!!D.settings.big);
+  document.querySelectorAll('.tag').forEach(function(e){ e.dataset.cat=e.textContent; });
+  /* 지금 교시 강조 */
+  var time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+  var current=D.settings.periods.filter(function(p){ return time>=p.start.padStart(5,'0')&&time<=p.end.padStart(5,'0'); })[0];
+  if(tab==='home') document.querySelectorAll('#view .item > b').forEach(function(b){
+    var on=current&&b.textContent===current.period+'교시', item=b.parentElement, mark=b.querySelector('.nowmark');
+    item.classList.toggle('now',!!on);
+    if(on&&!mark) item.querySelector('.grow').insertAdjacentHTML('afterbegin','<span class="nowmark" style="margin:0 6px 0 0">지금</span>');
+    if(!on) item.querySelectorAll('.nowmark').forEach(function(m){m.remove();});
+  });
+  /* 하단 탭바 */
+  var main=MAIN_TABS.filter(function(t){return shown(t[0]);});
+  var inMain=main.some(function(t){return t[0]===tab;});
+  $('tabbar').hidden=false;
+  $('tabbar').innerHTML=main.map(function(t){return btn('tab',t[1],{tab:t[0]},tab===t[0]?'on':'');}).join('')+btn('more','더보기',{},inMain?'':'on');
+}
+ACT.more=function(){
+  var rest=TABS.filter(function(t){return shown(t[0])&&!MAIN_TABS.some(function(m){return m[0]===t[0];});});
+  openModal('<h2>더보기</h2>'+rest.map(function(t){return btn('go',t[1],{tab:t[0]},'period');}).join('')+btn('settings','⚙ 설정',{},'period')+btn('close','닫기'));
+};
+ACT.go=function(d){ closeModal(); ACT.tab(d); };
+ACT.big=function(){ call('saveSettings',[{big:!D.settings.big}],function(){ closeModal(); render(); },'글자 크기를 바꿨어요'); };
+ACT.go=function(d){ closeModal(); ACT.tab(d); };
+setInterval(function(){ if(D&&tab==='home'&&$('modal').style.display!=='flex') decorate(); },60000);
+
+/* ───── 한 칸 입력: 날짜·분류 자동 ───── */
+function parseTask(text,today){
+  var date=today, content=text, m;
+  function take(re,make){
+    var found=content.match(re);
+    if(!found) return false;
+    var d=make(found);
+    if(!d) return false;
+    date=d; content=content.replace(found[0],' ').replace(/\s+/g,' ').trim();
+    return true;
+  }
+  take(/(^|\s)(오늘|내일|모레)(?=\s|$)/,function(f){ return add(today,{'오늘':0,'내일':1,'모레':2}[f[2]]); }) ||
+  take(/(^|\s)(다음\s?주\s?)?([월화수목금토일])요일(?=\s|$)/,function(f){
+    var want=DAYS.indexOf(f[3]), now=dt(today).getDay();
+    if(!f[2]) return add(today,(want-now+7)%7);
+    return add(today,7-((now+6)%7)+((want+6)%7));
+  }) ||
+  take(/(^|\s)(\d{1,2})(?:\/|월\s?)(\d{1,2})일?(?=\s|$)/,function(f){
+    var y=Number(today.slice(0,4));
+    function make(year){
+      var d=new Date(year,f[2]-1,Number(f[3]));
+      return d.getMonth()===f[2]-1&&d.getDate()===Number(f[3]) ? iso(d) : '';
+    }
+    var d=make(y);
+    return d&&d<today ? make(y+1) : d;
+  });
+  var tag='업무';
+  if(/행사|졸업|입학|축제|체험학습|대회/.test(content)) tag='행사';
+  else if(/가정통신문|상담|학급|조회|종례|출결|학부모|담임/.test(content)) tag='담임';
+  else if(/학습지|활동지|수업|수행|평가|진도|\d-\d/.test(content)) tag='수업';
+  return {date:date, tag:tag, content:content||text};
+}
+function dayLabel(date){ return md(date)+'('+DAYS[dt(date).getDay()]+')'; }
+function hintTask(){
+  var input=$('tText'), box=$('taskHint');
+  if(!input||!box) return;
+  var text=input.value.trim();
+  if(!text){ box.textContent=''; return; }
+  var p=parseTask(text,D.today);
+  box.textContent='→ '+dayLabel(p.date)+' · '+($('tTag').value||p.tag)+' · '+p.content;
+}
+document.addEventListener('input',function(e){ if(D&&e.target.id==='tText') hintTask(); });
+document.addEventListener('change',function(e){ if(D&&e.target.id==='tTag') hintTask(); });
+
+/* ───── 하루 마무리 ───── */
+function wrapUpModal(){
+  var open=D.Tasks.filter(function(t){ return isDay(t.date)&&t.date<=D.today&&!t.done; });
+  var wd=dt(D.today).getDay();
+  var missed=D.Timetable.filter(function(s){ return s.dayOfWeek===wd&&lessonOf(s.className,s.subject).updatedAt!==D.today; })
+    .map(function(s){ return s.className+' '+s.subject; });
+  var fields=open.map(function(t,i){ return ['t'+i,esc(taskText(t)),'checkbox',false]; });
+  fields.push(['defer','체크 안 한 일은 다음 날로 보내기','checkbox',true]);
+  fields.push(['memo','오늘 한 줄 (선택, 자유 메모에 저장)']);
+  form('🌙 하루 마무리',fields,function(v){
+    var done=[], rest=[];
+    open.forEach(function(t,i){ (v['t'+i]?done:rest).push(t.id); });
+    call('finishDay',[done,v.defer?rest:[],v.memo],function(){ closeModal(); render(); },'오늘도 수고하셨어요');
+  },'',(open.length?'<div class="sub">끝낸 일에 체크하세요.</div>':'<p>남은 할 일이 없어요.</p>')+
+    (missed.length?'<div class="privacy">진도를 아직 안 누른 반: '+esc(missed.join(', '))+'</div>':''));
+}
+API.finishDay=function(b,done,defer,memo){
+  done.forEach(function(id){ API.saveRecord(b,'Tasks',{id:id,done:true}); });
+  defer.forEach(function(id){ API.deferTask(b,id); });
+  if(memo) upsert(b,'Memos',{category:'자유',content:D.today+' '+memo});
+};
+/* 진도를 고쳐 저장해도 차시 위치와 특이사항이 남게 합니다. */
+var writeLesson=API.saveLesson;
+API.saveLesson=function(b,l){ writeLesson(b,Object.assign({},lessonOf(l.className,l.subject),l)); };
+
+function openQuick(){ openModal('<h2>빠른 학생 기록</h2>'+recordForm()+'<div>'+btn('close','닫기')+'</div>'); }
+function bigText(){ call('saveSettings',[{big:!D.settings.big}],function(){ closeModal(); render(); },'글자 크기를 바꿨어요'); }
+Object.assign(ACT,{
+  unlock:function(){ gate(function(){}); }, lock:lock, resetPin:resetPin, neis:neisModal,
+  newYear:function(){ gate(newYearModal); }, big:bigText, note:ACT_note, delNote:ACT_delNote
+});
+/* ───── 엑셀 내보내기 (보기·인쇄용) ───── */
+var SHEETS=[
+  ['할 일','Tasks',[['날짜','date'],['분류','tag'],['내용','content'],['완료','done'],['원래 날짜','deferredFrom']]],
+  ['시간표','Timetable',[['요일','dayOfWeek'],['교시','period'],['반','className'],['과목','subject']]],
+  ['진도','Lessons',[['반','className'],['과목','subject'],['진도','lastProgress'],['다음 시간 메모','nextNote'],['특이사항','notes'],['마지막 기록','updatedAt']]],
+  ['학생 기록','StudentsLog',[['날짜','date'],['학생','studentCode'],['구분','type'],['태그','tags'],['내용','content'],['후속 필요','followUp'],['후속 완료','done']]],
+  ['메모','Memos',[['종류','category'],['월','month'],['내용','content']]],
+  ['예산','Budget',[['예산명','budgetName'],['총액','totalAmount'],['날짜','date'],['품목','item'],['금액','amount'],['상태','status'],['메모','note']]],
+  ['행정업무','AdminDocs',[['제목','title'],['분류','category'],['마감일','dueDate'],['상태','status'],['링크','link'],['메모','note']]],
+  ['정보함','InfoBox',[['분류','category'],['제목','title'],['번호·값','value'],['링크','link'],['메모','note']]]
+];
+function cellValue(key,v,row){
+  if(key==='dayOfWeek') return DAYS[v]||'';
+  if(key==='notes') return (v||[]).map(function(n){ return n.date+' '+n.text; }).join('\n');
+  if(typeof v==='boolean') return v?'O':'';
+  return v==null?'':v;
+}
+function sheetRows(table,cols){
+  var list=D[table].slice();
+  if(table==='Timetable') list.sort(function(a,b){ return a.dayOfWeek-b.dayOfWeek||a.period-b.period; });
+  else if(table==='Tasks'||table==='StudentsLog') list.sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
+  return [cols.map(function(c){return c[0];})].concat(list.map(function(r){ return cols.map(function(c){ return cellValue(c[1],r[c[1]],r); }); }));
+}
+function excel(){
+  gate(function(){
+    toast('엑셀 파일을 만드는 중…');
+    import('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/xlsx.mjs').then(function(X){
+      var book=X.utils.book_new();
+      SHEETS.forEach(function(s){
+        var rows=sheetRows(s[1],s[2]), ws=X.utils.aoa_to_sheet(rows);
+        ws['!cols']=s[2].map(function(c){ return {wch:['content','note','notes','lastProgress','title','link'].indexOf(c[1])>=0?36:12}; });
+        X.utils.book_append_sheet(book,ws,s[0]);
+      });
+      X.writeFile(book,'teacher-notebook-'+D.today+'.xlsx');
+    }).catch(function(){ toast('엑셀 파일을 만들지 못했어요. 인터넷 연결을 확인해 주세요',true); });
+  });
+}
+start();
 </script>
 </body>
 </html>
